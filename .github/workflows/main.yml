@@ -29,8 +29,8 @@ jobs:
 
       - name: Commit changes
         run: |
-          git config --local user.email "mwakidenice@gmail.com"
-          git config --local user.name "mwakidenis"
+          git config --local user.email "d27715920@gmail.com"
+          git config --local user.name "mwakidenis1"
           git add -A
 
           if git diff --staged --quiet; then
@@ -58,5 +58,5 @@ jobs:
         uses: ad-m/github-push-action@v0.6.0
         with:
           directory: "."
-          github_token: ${{ secrets.TOKEN || secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.TOKEN }}
           branch: ${{ github.ref_name }}
