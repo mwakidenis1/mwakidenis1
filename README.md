@@ -10,13 +10,13 @@
 
 > **👨‍💻 About Me** <img height="40" alt="Mwaki Denis" src="https://raw.githubusercontent.com/innng/innng/master/assets/kyubey.gif"/>
 
-- 🔭 I’m **[mwakidenis1](https://mitrokit-ventures-me.vercel.app/)**
+- 🔭 I’m **[mwakidenis](https://mitrokit-ventures-me.vercel.app/)**
 - 🐛 A passionate **Full-Stack Developer** and **Cloud Expert** with **over 3 years of experience** in building scalable web applications and digital solutions. My journey started with a curiosity for how things work, and it has evolved into a career dedicated to creating impactful technology.
 - 🔭Currently working on a **👉[template](https://v3-portfolio-website-2026.pages.dev/)**  
 - 🌐 Visit my **recently completed project 👉[Mpesa Based Hotspot Billing System](https://github.com/mwakidenis1/Mpesa-Based_WiFi_Billing_System)**
 - 🎮 **_NEW Features_**: **Mpesa payments**, **live inventory**, **responsive design**  
 - 🌱 I’m currently specializing in **Fullstack JS, Next.js, React and Prompt AI** 
-- 🏬 Pay a visit to my **👉[interactive portfolio](https://mwakidenis1.pages.dev/)**
+- 🏬 Pay a visit to my **👉[interactive portfolio](https://mwakidenis.pages.dev/)**
 - 📫 How to reach me:  
   [![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=flat&logo=twitter&logoColor=white)](https://x.com/Apro5550)<br>
   [![Email](https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white)](https://d27715920@gmail.com) <br>
