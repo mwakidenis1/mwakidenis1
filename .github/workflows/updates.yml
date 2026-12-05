@@ -1,0 +1,121 @@
+name: python script
+
+on:
+  schedule:
+    - cron: "*/9 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-timestamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch real GitHub updates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: mwakidenis1
+        run: |
+          python3 - << 'EOF'
+          import json
+          import os
+          import urllib.request
+          from datetime import datetime, timezone
+
+          user_name = os.environ["USERNAME"]
+          token = os.environ["GH_TOKEN"]
+          now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          def gh_get(url):
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "mwakidenis1-activity-bot",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          user = gh_get(f"https://api.github.com/users/{user_name}")
+          repos = gh_get(f"https://api.github.com/users/{user_name}/repos?per_page=100&sort=pushed")
+          events = gh_get(f"https://api.github.com/users/{user_name}/events/public?per_page=25")
+
+          total_stars = sum(r.get("stargazers_count", 0) for r in repos)
+          latest_repo = next((r for r in repos if r.get("name") != user_name), repos[0] if repos else None)
+
+          activity_lines = []
+          for ev in events:
+              if len(activity_lines) >= 5:
+                  break
+              repo_full = ev.get("repo", {}).get("name", "unknown")
+              ev_type = ev.get("type")
+              payload = ev.get("payload", {})
+              if ev_type == "PushEvent":
+                  count = payload.get("size", 1)
+                  commits = payload.get("commits", [])
+                  msg = commits[0].get("message", "").splitlines()[0] if commits else "pushed changes"
+                  activity_lines.append(f"- [Push] {repo_full} ({count} commit(s)): {msg}")
+              elif ev_type == "PullRequestEvent":
+                  activity_lines.append(f"- [PR {payload.get('action')}] {repo_full} #{payload.get('pull_request', {}).get('number')}")
+              elif ev_type == "CreateEvent" and payload.get("ref_type") == "repository":
+                  activity_lines.append(f"- [New Repo] {repo_full}")
+              elif ev_type == "WatchEvent":
+                  activity_lines.append(f"- [Starred] {repo_full}")
+              elif ev_type == "IssuesEvent":
+                  activity_lines.append(f"- [Issue {payload.get('action')}] {repo_full} #{payload.get('issue', {}).get('number')}")
+
+          if not activity_lines:
+              activity_lines.append("- [Idle] No recent public events in feed.")
+
+          latest_repo_str = (
+              f"{latest_repo['full_name']} ({latest_repo.get('language') or 'Code'}, pushed {latest_repo.get('pushed_at')})"
+              if latest_repo else "None"
+          )
+
+          report = (
+              f"Last checked: {now_utc}\n"
+              f"Account: {user.get('login')} | Public Repos: {user.get('public_repos')} | "
+              f"Total Stars: {total_stars} | Followers: {user.get('followers')}\n"
+              f"Most Recently Pushed Repo: {latest_repo_str}\n"
+              f"Recent Real Activity:\n" + "\n".join(activity_lines) + "\n"
+          )
+
+          with open("updates.txt", "w", encoding="utf-8") as f:
+              f.write(report)
+
+          readme_path = "README.md"
+          if os.path.exists(readme_path):
+              with open(readme_path, "r", encoding="utf-8") as f:
+                  readme = f.read()
+              start_tag = "<!--START_SECTION:live-updates-->"
+              end_tag = "<!--END_SECTION:live-updates-->"
+              if start_tag in readme and end_tag in readme:
+                  block = f"{start_tag}\n```text\n{report.strip()}\n```\n{end_tag}"
+                  import re
+                  readme = re.sub(
+                      rf"{re.escape(start_tag)}[\s\S]*?{re.escape(end_tag)}",
+                      block,
+                      readme,
+                  )
+                  with open(readme_path, "w", encoding="utf-8") as f:
+                      f.write(readme)
+          EOF
+
+      - name: Commit and push real updates
+        run: |
+          git config user.name "mwakidenis1"
+          git config user.email "d27715920@gmail.com"
+          git add updates.txt README.md 2>/dev/null || git add updates.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(updates): sync real GitHub activity at $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            git push origin HEAD
+          else
+            echo "No changes to commit."
+          fi
