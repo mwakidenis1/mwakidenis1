@@ -1,5 +1,5 @@
 export default {
-  async scheduled(event, env, ctx) {
+  async scheduled(event, env, ctx) { 
     const url =
       "https://api.github.com/repos/mwakidenis1/mwakidenis1/actions/workflows/main.yml/dispatches";
 
