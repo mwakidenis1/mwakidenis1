@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - master
-      - main 
+      - main
   workflow_dispatch:
 
 jobs:
@@ -38,24 +38,21 @@ jobs:
           fi
 
           arr=(
-            "feat(core): 🚀 warp speed synchronization initiated"
-            "fix(sync): 🩹 patched quantum temporal drift in timestamps"
-            "chore(bot): ☕ caffeinated background runner heartbeat"
-            "docs(readme): 📖 whispered secrets to the void log"
-            "refactor(ghost): 👻 exorcised redundant phantom variables"
-            "feat(matrix): 🟩 bypassed mainframe security firewall"
-            "chore(daemon): 🤖 synthetic consciousness check-in"
-            "fix(entropy): 🧼 scrubbed digital dust bunnies from sectors"
-            "refactor(pipeline): ⚡ streamlined turbo-charged event loop"
-            "chore(sentinel): 🛡️ holding down the fort while humans sleep"
+            "feat(core): 🚀 warp speed synchronization initiated [skip ci]"
+            "fix(sync): 🩹 patched temporal clock drift in background heartbeat [skip ci]"
+            "chore(bot): ☕ caffeinated background runner heartbeat [skip ci]"
+            "docs(log): 📖 whispered status timestamps into the void log [skip ci]"
+            "refactor(loop): ⚡ streamlined event loop before coffee runs out [skip ci]"
+            "ci(cron): 🛠️ kept automated runner alive past midnight [skip ci]"
           )
 
-          rand=$((RANDOM % ${#arr[@]}))
-          git commit -m "${arr[$rand]}"
+          count=$(git rev-list --count HEAD 2>/dev/null || echo 0)
+          idx=$((count % ${#arr[@]}))
+          git commit -m "${arr[$idx]}"
 
       - name: GitHub Push
         uses: ad-m/github-push-action@v0.6.0
         with:
           directory: "."
-          github_token: ${{ secrets.TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.ref_name }}
