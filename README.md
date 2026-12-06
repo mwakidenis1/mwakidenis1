@@ -13,7 +13,6 @@
 - 🔭 I’m **[mwakidenis](https://mitrokit-ventures-me.vercel.app/)**
 - 🐛 A passionate **Full-Stack Developer** and **Cloud Expert** with **over 3 years of experience** in building scalable web applications and digital solutions. My journey started with a curiosity for how things work, and it has evolved into a career dedicated to creating impactful technology.
 - 🔭Currently working on a **👉[template](https://v3-portfolio-website-2026.pages.dev/)**  
-- 🌐 Visit my **recently completed project 👉[Mpesa Based Hotspot Billing System](https://github.com/mwakidenis1/Mpesa-Based_WiFi_Billing_System)**
 - 🎮 **_NEW Features_**: **Mpesa payments**, **live inventory**, **responsive design**  
 - 🌱 I’m currently specializing in **Fullstack JS, Next.js, React and Prompt AI** 
 - 🏬 Pay a visit to my **👉[interactive portfolio](https://mwakidenis.pages.dev/)**
