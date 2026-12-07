@@ -76,10 +76,6 @@
     />
   </h2>
 
-  <p align="left">
-  <img src="https://github.com/mwakidenis1/mwakidenis1/blob/main/profile-3d-contrib/profile-night-rainbow.svg">
-</p>
-
   <div align="center">
     <a href="https://git.io/typing-svg">
       <img
