@@ -217,17 +217,6 @@ Keep stacking and clearing lines! 🚀<br>
 
 [![Mwaki's gitartwork](gitartwork.svg)](https://github.com/mwakidenis1)
 
-## Projects Admin ⚡
-
-<table align="center">
-  <tr>
-    <td align="center">
-        <img src="https://res.cloudinary.com/dqv8dlj2s/image/upload/v1772276752/IMG_20251220_111730_cqlgfo.jpg" width="750" height="250" />
-      </a>
-      <h4>mwakidenis1</h4>
-    </td>
-  </tr>
-</table>
 
 <div><h2><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Red%20Heart.png" width="35" height="35"> Contributors</h2></div>
 
