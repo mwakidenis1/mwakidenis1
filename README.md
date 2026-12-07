@@ -64,13 +64,7 @@
       </td>
     </tr>
   </table>
-
-[![committers.top](https://user-badge.committers.top/kenya_public/mwakidenis1.svg)](https://user-badge.committers.top/kenya_public/mwakidenis1)
-
-[![Top Committer](https://api.star-history.com/badge?user=mwakidenis1&year=2026)](https://www.star-history.com/mwakidenis1)
   
-</div>
-
 <div align="center">
 
   <h2>
