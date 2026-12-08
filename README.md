@@ -13,7 +13,7 @@
 👨‍💻 About Me
 
 - 🔭 I’m **[mwakidenis](https://mitrokit-ventures-me.vercel.app/)**
-- 🎓 A third-year **Bachelor of Science in Computer Science** student at **Meru University of Science and Technology**
+- 🎓 A third-year **Bachelor of Computer Science** student at **Meru University of Science and Technology**
 - 💻 A passionate **Full-Stack Developer** and **Cloud Expert** with **over 3 years of experience** in building scalable web applications and digital solutions. My journey started with a curiosity for how things work, and it has evolved into a career dedicated to creating impactful technology.
 - 🚀 Currently working on a **👉 [template](https://v3-portfolio-website-2026.pages.dev/)**
 - 🎮 **_NEW Features_**: **M-Pesa payments**, **live inventory**, **responsive design**
