@@ -68,6 +68,7 @@
   
 <div align="center">
 
+<a href="https://user-badge.committers.top/kenya/mwakidenis1"><img src="https://user-badge.committers.top/kenya/mwakidenis1.svg" alt="committers.top badge"></a>
   <h2>
     🖥️ Github Activity
     <img
