@@ -15,7 +15,7 @@
 - 🚀 Currently working on a **👉 [template](https://v3-portfolio-website-2026.pages.dev/)**
 - 🎮 **_NEW Features_**: **M-Pesa payments**, **live inventory**, **responsive design**
 - 🌱 I’m currently specializing in **Full-Stack JS, Next.js, React, and Prompt AI**
-- 🏬 Pay a visit to my **👉 [interactive portfolio](https://mwakidenis.pages.dev/)**
+- 🏬 Pay a visit to my **👉 [interactive portfolio](https://kivy.pages.dev/)**
 - 📫 How to reach me:  
   [![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=flat&logo=twitter&logoColor=white)](https://x.com/Apro5550)<br>
   [![Email](https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white)](https://d27715920@gmail.com) <br>
