@@ -10,7 +10,7 @@
 
 > **👨‍💻 About Me** <img height="40" alt="Mwaki Denis" src="https://raw.githubusercontent.com/innng/innng/master/assets/kyubey.gif"/>
 
-- 🔭 I’m **[mwakidenis](https://mitrokit-ventures-me.vercel.app/)**, a Computer Science nerd
+- 🔭 I’m a Computer Science nerd.
 - 💻 A passionate **Full-Stack Developer** and **Cloud Expert** with **over 3 years of experience** in building scalable web applications and digital solutions. My journey started with a curiosity for how things work, and it has evolved into a career dedicated to creating impactful technology.
 - 🚀 Currently working on  **👉 [R-map](https://repofolio-phi.vercel.app/mwakidenis1)**
 - 🎮 **_NEW Features_**: **M-Pesa payments**, **live inventory**, **responsive design**
